@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبدالله العجمي لصيانة السيارات</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Cairo',sans-serif;background:#f0f4f8;margin:0;padding:0;}
+.container{max-width:1200px;margin:auto;padding:20px;}
+h2,h4,h5{margin-bottom:15px;}
+.card{padding:20px;margin-bottom:20px;border-radius:12px;background:white;box-shadow:0 5px 25px rgba(0,0,0,0.05);}
+input, select{margin-bottom:12px;}
+img{max-width:150px;margin-top:10px;border-radius:8px;}
+table img{max-width:80px;}
+.btn-primary{background:linear-gradient(135deg,#1e3a8a,#3b82f6);border:none;}
+@media(max-width:768px){table,thead,tbody,tr,th,td{display:block;width:100%;}thead{display:none;}td{border:none;position:relative;padding-left:50%;}td::before{position:absolute;top:10px;left:10px;width:45%;padding-right:10px;white-space:nowrap;font-weight:bold;}}
+</style>
+</head>
+<body>
+<div class="container">
+<h2 class="text-center mb-4">عبدالله العجمي لصيانة السيارات</h2>
+
+<div class="card">
+<h4 id="formTitle">إضافة سيارة جديدة</h4>
+
+<label>اسم صاحب السيارة</label>
+<input type="text" id="owner" class="form-control" placeholder="اسم المالك">
+
+<label>رقم اللوحة</label>
+<input type="text" id="plate" class="form-control" placeholder="رقم اللوحة">
+
+<label>نوع السيارة</label>
+<select id="carType" class="form-control">
+<option>تويوتا</option><option>هوندا</option><option>نيسان</option><option>مرسيدس</option><option>أخرى</option>
+</select>
+<input type="text" id="model" class="form-control" placeholder="موديل السيارة">
+
+<label>رقم الشاصي</label>
+<input type="text" id="vin" class="form-control" placeholder="رقم الشاصي">
+
+<label>صورة الملكية</label>
+<input type="file" id="ownershipImage" class="form-control" accept="image/*">
+
+<label>صورة السيارة</label>
+<input type="file" id="carImage" class="form-control" accept="image/*">
+
+<label>الكيلومترات الحالية</label>
+<input type="number" id="km" class="form-control" placeholder="كم السيارة">
+
+<hr>
+<h5>الصيانة</h5>
+<label>تغيير الزيت</label>
+<select id="oilType" class="form-control">
+<option>0W-20</option><option>5W-30</option><option>10W-40</option><option>15W-40</option><option>20W-50</option>
+</select>
+<input type="date" id="oilDate" class="form-control">
+<input type="number" id="oilCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<label>تغيير زيت الجير</label>
+<select id="gearType" class="form-control">
+<option>أوتوماتيك</option><option>CVT</option><option>DSG</option><option>مانيوال</option>
+</select>
+<select id="gearFilter" class="form-control">
+<option>مع فلتر</option><option>بدون فلتر</option>
+</select>
+<input type="number" id="gearCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<label>تغيير بلكات</label>
+<input type="number" id="plugsCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<label>تغيير سفايف</label>
+<input type="number" id="brakesCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<hr>
+<h5>فحص كمبيوتر السيارة</h5>
+<select id="computerCheck" class="form-control" multiple>
+<option>ABS</option><option>Airbag</option><option>Fuel System</option><option>Ignition System</option>
+<option>Transmission</option><option>Engine</option><option>Battery</option><option>Cooling System</option>
+<option>Exhaust System</option><option>Brake System</option>
+</select>
+<select id="computerResult" class="form-control">
+<option>تم حل المشكلة</option><option>لم تحل</option>
+</select>
+<input type="number" id="computerCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<hr>
+<h5>الميكانيك</h5>
+<input type="text" id="mechanicProblem" class="form-control" placeholder="نوع المشكلة">
+<select id="mechanicFix" class="form-control">
+<option>تم الإصلاح</option><option>الاستبدال</option>
+</select>
+<input type="number" id="mechanicCost" class="form-control" placeholder="مبلغ الصيانة بالريال العماني">
+
+<hr>
+<h5>صبغ السيارة</h5>
+<input type="text" id="paintNumber" class="form-control" placeholder="رقم الصبغة">
+<input type="date" id="paintDate" class="form-control">
+
+<button class="btn btn-primary mt-3 w-100" onclick="saveCar()">حفظ السيارة</button>
+<button class="btn btn-secondary mt-2 w-100" onclick="resetForm()">مسح النموذج (إضافة جديدة)</button>
+</div>
+
+<div class="card">
+<h4>السيارات المسجلة</h4>
+<table class="table table-bordered" id="carsList">
+<thead>
+<tr>
+<th>المالك</th><th>اللوحة</th><th>السيارة</th><th>موديل</th><th>الشاصي</th>
+<th>صورة الملكية</th><th>صورة السيارة</th>
+<th>إجمالي + ضريبة</th><th>التاريخ</th><th>خيارات</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<p class="text-center mt-4">تم تطويره بواسطة راشد المعمري للتواصل 97744772</p>
+</div>
+
+<script>
+let editingIndex = -1;
+
+function saveCar(){
+    let owner = document.getElementById("owner").value || "-";
+    let plate = document.getElementById("plate").value || "-";
+    let carType = document.getElementById("carType").value || "-";
+    let model = document.getElementById("model").value || "-";
+    let vin = document.getElementById("vin").value || "-";
+    let km = document.getElementById("km").value || "-";
+    let oilType = document.getElementById("oilType").value || "-";
+    let oilDate = document.getElementById("oilDate").value || "-";
+    let oilCost = Number(document.getElementById("oilCost").value) || 0;
+    let gearType = document.getElementById("gearType").value || "-";
+    let gearFilter = document.getElementById("gearFilter").value || "-";
+    let gearCost = Number(document.getElementById("gearCost").value) || 0;
+    let plugsCost = Number(document.getElementById("plugsCost").value) || 0;
+    let brakesCost = Number(document.getElementById("brakesCost").value) || 0;
+    let computerCheck = Array.from(document.getElementById("computerCheck").selectedOptions).map(o => o.value).join(", ") || "-";
+    let computerResult = document.getElementById("computerResult").value || "-";
+    let computerCost = Number(document.getElementById("computerCost").value) || 0;
+    let mechanicProblem = document.getElementById("mechanicProblem").value || "-";
+    let mechanicFix = document.getElementById("mechanicFix").value || "-";
+    let mechanicCost = Number(document.getElementById("mechanicCost").value) || 0;
+    let paintNumber = document.getElementById("paintNumber").value || "-";
+    let paintDate = document.getElementById("paintDate").value || "-";
+
+    let ownershipFile = document.getElementById("ownershipImage").files[0];
+    let carFile = document.getElementById("carImage").files[0];
+
+    let oldOwnership = "";
+    let oldCarImage = "";
+    if(editingIndex >= 0){
+        let cars = JSON.parse(localStorage.getItem("cars")) || [];
+        if(cars[editingIndex]){
+            oldOwnership = cars[editingIndex].ownershipImage || "";
+            oldCarImage = cars[editingIndex].carImage || "";
+        }
+    }
+
+    function readFile(file){
+        return new Promise(resolve => {
+            if(file){
+                let reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.readAsDataURL(file);
+            } else resolve("");
+        });
+    }
+
+    Promise.all([readFile(ownershipFile), readFile(carFile)]).then(values => {
+        let ownershipImage = values[0] || oldOwnership;
+        let carImage = values[1] || oldCarImage;
+
+        let total = oilCost + gearCost + plugsCost + brakesCost + computerCost + mechanicCost;
+        let tax = total * 0.05;
+        let finalTotal = total + tax;
+        let date = new Date().toLocaleString();
+
+        let car = {
+            owner, plate, carType, model, vin, km,
+            oilType, oilDate, oilCost,
+            gearType, gearFilter, gearCost,
+            plugsCost, brakesCost,
+            computerCheck, computerResult, computerCost,
+            mechanicProblem, mechanicFix, mechanicCost,
+            paintNumber, paintDate,
+            ownershipImage, carImage, date, total, tax, finalTotal
+        };
+
+        let cars = JSON.parse(localStorage.getItem("cars")) || [];
+        if(editingIndex >= 0){
+            cars[editingIndex] = car;
+            editingIndex = -1;
+            document.getElementById("formTitle").textContent = "إضافة سيارة جديدة";
+        } else {
+            cars.push(car);
+        }
+
+        localStorage.setItem("cars", JSON.stringify(cars));
+        loadCars();
+        resetForm();
+        alert("تم حفظ السيارة بنجاح ✅");
+    }).catch(err => {
+        alert("خطأ في حفظ الصور: " + err.message);
+    });
+}
+
+function resetForm(){
+    editingIndex = -1;
+    document.getElementById("formTitle").textContent = "إضافة سيارة جديدة";
+    document.querySelectorAll("input, select").forEach(el => {
+        if(el.type === "file") el.value = "";
+        else if(el.tagName === "SELECT" && !el.multiple) el.selectedIndex = 0;
+        else if(el.tagName === "SELECT" && el.multiple) Array.from(el.options).forEach(o => o.selected = false);
+        else el.value = "";
+    });
+}
+
+function loadCars(){
+    let cars = JSON.parse(localStorage.getItem("cars")) || [];
+    let tbody = document.querySelector("#carsList tbody");
+    tbody.innerHTML = "";
+    cars.forEach((car, index) => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${car.owner}</td>
+            <td>${car.plate}</td>
+            <td>${car.carType}</td>
+            <td>${car.model}</td>
+            <td>${car.vin}</td>
+            <td>\( {car.ownershipImage ? `<img src=" \){car.ownershipImage}" alt="ملكية">` : 'لا توجد'}</td>
+            <td>\( {car.carImage ? `<img src=" \){car.carImage}" alt="سيارة">` : 'لا توجد'}</td>
+            <td>ريال عماني ${car.finalTotal.toFixed(2)}<br><small>الضريبة ${car.tax.toFixed(2)}</small></td>
+            <td>${car.date}</td>
+            <td>
+                <button onclick="editCar(${index})" class="btn btn-warning btn-sm mb-1">تعديل</button>
+                <button onclick="deleteCar(${index})" class="btn btn-danger btn-sm">حذف</button>
+            </td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function deleteCar(index){
+    if(confirm("هل أنت متأكد من حذف السيارة؟")){
+        let cars = JSON.parse(localStorage.getItem("cars")) || [];
+        cars.splice(index, 1);
+        localStorage.setItem("cars", JSON.stringify(cars));
+        loadCars();
+    }
+}
+
+function editCar(index){
+    editingIndex = index;
+    let cars = JSON.parse(localStorage.getItem("cars")) || [];
+    let car = cars[index];
+    document.getElementById("formTitle").textContent = "تعديل بيانات السيارة";
+
+    document.getElementById("owner").value = car.owner;
+    document.getElementById("plate").value = car.plate;
+    document.getElementById("carType").value = car.carType;
+    document.getElementById("model").value = car.model;
+    document.getElementById("vin").value = car.vin;
+    document.getElementById("km").value = car.km;
+    document.getElementById("oilType").value = car.oilType;
+    document.getElementById("oilDate").value = car.oilDate;
+    document.getElementById("oilCost").value = car.oilCost;
+    document.getElementById("gearType").value = car.gearType;
+    document.getElementById("gearFilter").value = car.gearFilter;
+    document.getElementById("gearCost").value = car.gearCost;
+    document.getElementById("plugsCost").value = car.plugsCost;
+    document.getElementById("brakesCost").value = car.brakesCost;
+    document.getElementById("computerResult").value = car.computerResult;
+    document.getElementById("computerCost").value = car.computerCost;
+    document.getElementById("mechanicProblem").value = car.mechanicProblem;
+    document.getElementById("mechanicFix").value = car.mechanicFix;
+    document.getElementById("mechanicCost").value = car.mechanicCost;
+    document.getElementById("paintNumber").value = car.paintNumber;
+    document.getElementById("paintDate").value = car.paintDate;
+
+    // إصلاح الـ multiple select
+    let compSelect = document.getElementById("computerCheck");
+    Array.from(compSelect.options).forEach(option => {
+        option.selected = car.computerCheck.split(", ").includes(option.value);
+    });
+}
+
+window.onload = loadCars;
+</script>
+</body>
+</html>
